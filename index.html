@@ -78,6 +78,14 @@ code{font:500 .88em "IBM Plex Mono",ui-monospace,monospace;background:var(--card
 .wide svg{display:block;width:100%;height:auto}
 .note{font-size:13px;color:var(--mute);margin-top:8px}
 .skills{background:var(--sl);color:#fff}
+.models h2{font-size:clamp(32px,4vw,46px)}
+.mhead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.mhead p{margin:10px 0 0;max-width:60ch;font-size:17px}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.mg figure{margin:0}
+.mg img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#ddd}
+.mg figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+@media(max-width:760px){.mg{grid-template-columns:minmax(0,1fr)}}
 .skills h2,.exp h2{font-size:clamp(32px,4vw,46px)}
 .sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:26px}
 .sk h3{font-size:19px;color:var(--yl);margin-bottom:8px}
@@ -97,7 +105,7 @@ footer h2{font-size:clamp(28px,3.4vw,40px)}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Aibar Shakeyev</b><a href="#fuel-burners">Fuel Burners</a><a href="#frontline-rally">Frontline Rally</a><a href="#csg">CSG</a><a href="#skills">Skills</a><a class="k" href="#experience">Experience</a></div></nav>
+<nav><div class="wrap"><b>Aibar Shakeyev</b><a href="#fuel-burners">Fuel Burners</a><a href="#frontline-rally">Frontline Rally</a><a href="#csg">CSG</a><a href="#models">3D art</a><a href="#skills">Skills</a><a class="k" href="#experience">Experience</a></div></nav>
 
 <header class="band hero">
  <div class="wrap">
@@ -243,13 +251,23 @@ footer h2{font-size:clamp(28px,3.4vw,40px)}
 </div></section>
 </main>
 
+<section class="band models" id="models"><div class="wrap">
+ <div class="mhead"><div><h2>3D modelling</h2><p>Besides code, I model and texture my own game assets: weapons, props and whole environments.</p></div>
+ <a class="btn solid" href="https://sketchfab.com/Mexnikt/models" style="background:var(--or);border-color:var(--or);color:#17181c">See my models on Sketchfab</a></div>
+ <div class="mg">
+  <figure><img src="img/mg3.jpg" alt="Render of an MG3 machine gun model with drum magazine" loading="lazy"><figcaption>MG3 machine gun: hard-surface model with bipod and ammo drum</figcaption></figure>
+  <figure><img src="img/refinery.jpg" alt="Industrial refinery checkpoint environment" loading="lazy"><figcaption>Refinery checkpoint: environment with fences, rail crossing and guard post</figcaption></figure>
+  <figure><img src="img/kitchen.jpg" alt="Apartment kitchen interior scene" loading="lazy"><figcaption>Apartment kitchen: interior scene with furniture and lighting</figcaption></figure>
+ </div>
+</div></section>
+
 <section class="band skills" id="skills"><div class="wrap">
  <h2>Skills</h2>
  <div class="sk">
   <div><h3>Unity</h3><ul><li>Unity 6, URP and HDRP</li><li>Rigidbody physics and raycasts</li><li>New Input System, rebinding</li><li>Timeline, Shader Graph</li><li>Post-processing, Audio Mixer</li><li>uGUI and TextMeshPro</li></ul></div>
   <div><h3>C# and architecture</h3><ul><li>ScriptableObject configuration</li><li>C# events and event buses</li><li>State machines, coroutines</li><li>Separating logic from visuals</li><li>Avoiding per-frame allocations</li></ul></div>
   <div><h3>Multiplayer</h3><ul><li>Netcode for GameObjects 2</li><li>Unity Lobby and Relay</li><li>RPCs and NetworkVariables</li><li>Server authority, anti-cheat by design</li><li>Per-client object visibility</li></ul></div>
-  <div><h3>Also</h3><ul><li>Java backend development</li><li>Git and GitHub</li><li>Rider and Visual Studio</li></ul></div>
+  <div><h3>Also</h3><ul><li>Java backend development</li><li>Git and GitHub</li><li>Visual Studio</li><li>3D modelling for games</li></ul></div>
  </div>
 </div></section>
 
