@@ -14,7 +14,7 @@
    COLOUR white ground (night #131416), fuel orange #e8601c field, slate #3b4456 panels, sun yellow #f4cf2a accent
    TYPE Chakra Petch 700 for display + IBM Plex Sans for text
    LAYOUT orange title band across the top, three panels in a row beneath; phone: title, panels stacked, then sections */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131416);--ink:light-dark(#17181c,#eceef2);--mute:light-dark(#555b66,#a4aab5);--line:light-dark(#e2e4e9,#2a2d33);--card:light-dark(#f4f5f7,#1b1d21);--or:#e8601c;--orInk:light-dark(#b8460c,#ff8a4c);--sl:#3b4456;--sl2:#2c3342;--yl:#f4cf2a}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131416);--ink:light-dark(#17181c,#eceef2);--mute:light-dark(#555b66,#a4aab5);--line:light-dark(#e2e4e9,#2a2d33);--card:light-dark(#f4f5f7,#1b1d21);--or:#de7f4f;--orInk:light-dark(#b8460c,#ff8a4c);--sl:#3b4456;--sl2:#2c3342;--yl:#f4cf2a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
@@ -24,32 +24,36 @@ a{color:var(--orInk)}
 h1,h2,h3{font-family:"Chakra Petch","IBM Plex Sans",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-nav{position:sticky;top:0;z-index:5;background:var(--sl2);color:#fff;padding:0 max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(36,41,54,.62);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.12);color:#fff;padding:0 max(5vw,16px)}
 nav .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;min-height:52px}
 nav b{font-family:"Chakra Petch",sans-serif;font-size:18px;margin-right:auto}
 nav a{color:#dfe3ea;text-decoration:none;font-size:15px;padding:12px 0}
 nav a:hover,nav a:focus-visible{color:var(--yl)}
-.hero{background:var(--or);color:#17181c;padding-bottom:0}
+.hero{--hi:light-dark(#2a1a12,#f6ebe4);color:var(--hi);padding-bottom:clamp(28px,4vw,56px);position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/fb_menu.jpg) center/cover;filter:blur(22px);transform:scale(1.15)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,light-dark(rgba(240,178,138,.82),rgba(58,32,22,.86)),light-dark(rgba(222,140,98,.88),rgba(30,22,24,.9)))}
+.glass{background:light-dark(rgba(255,255,255,.28),rgba(255,255,255,.07));-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid light-dark(rgba(255,255,255,.55),rgba(255,255,255,.16));box-shadow:0 8px 30px rgba(40,20,10,.14)}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-bottom:clamp(24px,3vw,40px)}
 .hero h1{font-size:clamp(40px,6.4vw,76px)}
 .hero p{font-size:17px;max-width:60ch;margin:14px 0 0}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#17181c22;border:2px solid #17181c}
-.facts div{background:var(--or);padding:10px 14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:14px;overflow:hidden}
+.facts div{padding:12px 16px;border:0 solid light-dark(rgba(255,255,255,.45),rgba(255,255,255,.1))}
+.facts div:nth-child(odd){border-right-width:1px}.facts div:nth-child(-n+2){border-bottom-width:1px}
 .facts b{display:block;font:700 26px/1.1 "Chakra Petch",sans-serif;white-space:nowrap}
 .facts span{font-size:14px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid currentColor;color:inherit;text-decoration:none;font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:10px;color:inherit;text-decoration:none;font-weight:600}
 .btn.solid{background:#17181c;color:#fff;border-color:#17181c}
 .btn:hover,.btn:focus-visible{outline:3px solid var(--yl);outline-offset:2px}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.slot{background:var(--sl);color:#fff;text-decoration:none;display:flex;flex-direction:column;border-top:6px solid var(--yl);transition:transform .2s}
+.slot{position:relative;color:#fff;text-decoration:none;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#2a2f3b;box-shadow:0 10px 30px rgba(40,20,10,.22);transition:transform .2s}
 .slot:hover,.slot:focus-visible{transform:translateY(-4px);outline:none}
 .slot .pic{aspect-ratio:16/10;position:relative;overflow:hidden;background:#222}
 .slot .pic img,.slot .pic svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.slot .cap{padding:14px 16px 18px}
+.slot .cap{padding:14px 16px 18px;background:rgba(28,32,42,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.18);flex:1}
 .slot h3{font-size:24px}
 .slot p{margin:6px 0 0;font-size:15px;color:#d5dae3}
-.tag{display:inline-block;margin-top:10px;font-size:13px;background:#ffffff1c;padding:2px 8px;margin-right:4px}
+.tag{display:inline-block;margin-top:10px;font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;margin-right:4px}
 .game{border-bottom:1px solid var(--line)}
 .ghead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:start}
 .ghead h2{font-size:clamp(34px,4.4vw,50px)}
@@ -69,10 +73,11 @@ code{font:500 .88em "IBM Plex Mono",ui-monospace,monospace;background:var(--card
 .files a:hover,.files a:focus-visible{border-color:var(--or)}
 .gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:8px}
 .gal figure{flex:0 0 min(78%,520px);margin:0;scroll-snap-align:start}
-.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#222}
+@media(min-width:700px){.gal.two figure{flex:1 1 0}.gal.two+.galnav{display:none}}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#222;border-radius:12px}
 .gal figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 .galnav{display:flex;gap:8px;margin-top:8px}
-.galnav button{min-width:44px;min-height:44px;font:600 18px sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.galnav button{border-radius:10px;min-width:44px;min-height:44px;font:600 18px sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);cursor:pointer}
 .galnav button:focus-visible{outline:3px solid var(--or)}
 .wide{margin-top:28px;background:var(--sl2);position:relative}
 .wide svg{display:block;width:100%;height:auto}
@@ -83,7 +88,7 @@ code{font:500 .88em "IBM Plex Mono",ui-monospace,monospace;background:var(--card
 .mhead p{margin:10px 0 0;max-width:60ch;font-size:17px}
 .mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
 .mg figure{margin:0}
-.mg img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#ddd}
+.mg img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#ddd;border-radius:12px}
 .mg figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 @media(max-width:760px){.mg{grid-template-columns:minmax(0,1fr)}}
 .skills h2,.exp h2{font-size:clamp(32px,4vw,46px)}
@@ -95,7 +100,7 @@ code{font:500 .88em "IBM Plex Mono",ui-monospace,monospace;background:var(--card
 .row{display:grid;grid-template-columns:12em minmax(0,1fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
 .row b{font-family:"Chakra Petch",sans-serif;font-size:20px}
 .row p{margin:4px 0 0;color:var(--mute)}
-footer{background:var(--or);color:#17181c}
+footer{background:linear-gradient(160deg,light-dark(#f0b28a,#3a2016),light-dark(#de8c62,#1e1618));color:light-dark(#2a1a12,#f6ebe4)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
 footer h2{font-size:clamp(28px,3.4vw,40px)}
 @media(max-width:900px){.slots{grid-template-columns:minmax(0,1fr)}.slot{flex-direction:row}.slot .pic{flex:0 0 42%;aspect-ratio:auto;min-height:150px}.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -115,7 +120,7 @@ footer h2{font-size:clamp(28px,3.4vw,40px)}
     <p>Aibar Shakeyev: 4th-year bachelor student at Kazakh-British Technical University. My interest - creating dynamic games. Vehicle physics, enemy AI and server-authoritative multiplayer, written from scratch in C#.</p>
     <div class="btns"><a class="btn solid" href="https://github.com/AibarSh">GitHub: AibarSh</a><a class="btn" href="https://github.com/Mexnikt">GitHub: Mexnikt</a></div>
    </div>
-   <div class="facts">
+   <div class="facts glass">
     <div><b>3 games</b><span>in active development</span></div>
     <div><b>~14,000</b><span>lines of my own C#</span></div>
     <div><b>Unity 6</b><span>URP and HDRP</span></div>
@@ -124,31 +129,12 @@ footer h2{font-size:clamp(28px,3.4vw,40px)}
   </div>
   <div class="slots">
    <a class="slot" href="#fuel-burners"><div class="pic"><img src="img/fb_city.jpg" alt="Fuel Burners: tank driving through a city map with HUD"></div><div class="cap"><h3>Fuel Burners</h3><p>Third-person tank combat with physics-driven vehicles and AI tanks.</p><span class="tag">Unity 6 · HDRP</span><span class="tag">Single player</span></div></a>
-   <a class="slot" href="#frontline-rally"><div class="pic"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice" aria-label="Illustration: cockpit view of a road with an FPV drone diving"><use href="#cockpit"/></svg></div><div class="cap"><h3>Frontline Rally</h3><p>First-person driving on a procedural road, with kamikaze drones on your tail.</p><span class="tag">Unity 6 · URP</span><span class="tag">Driving sim</span></div></a>
-   <a class="slot" href="#csg"><div class="pic"><svg id="mini" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-label="Illustration: CSG board with fog of war"></svg></div><div class="cap"><h3>CSG</h3><p>1v1 online card strategy on a 15×15 board with real, server-side fog of war.</p><span class="tag">Netcode for GameObjects</span><span class="tag">Multiplayer</span></div></a>
+   <a class="slot" href="#frontline-rally"><div class="pic"><img src="img/fr_cockpit.jpg" alt="Frontline Rally: cockpit view on a highway at sunset"></div><div class="cap"><h3>Frontline Rally</h3><p>First-person driving on a procedural road, with kamikaze drones on your tail.</p><span class="tag">Unity 6 · URP</span><span class="tag">Driving sim</span></div></a>
+   <a class="slot" href="#csg"><div class="pic"><img src="img/csg_battle.jpg" alt="CSG: board in planning phase with units and fog of war"></div><div class="cap"><h3>CSG</h3><p>1v1 online card strategy on a 15×15 board with real, server-side fog of war.</p><span class="tag">Netcode for GameObjects</span><span class="tag">Multiplayer</span></div></a>
   </div>
  </div>
 </header>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
- <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d9bb8"/><stop offset="1" stop-color="#e9c79a"/></linearGradient>
- <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d6a66"/><stop offset="1" stop-color="#3a3836"/></linearGradient>
- <g id="cockpit">
-  <rect width="400" height="250" fill="url(#sky)"/>
-  <path d="M0 120 Q60 98 120 112 T260 104 T400 116 V140 H0Z" fill="#8a9a86" opacity=".7"/>
-  <path d="M0 132 Q100 118 200 128 T400 126 V250 H0Z" fill="#9b8f5f"/>
-  <path d="M188 128 L214 128 Q240 170 330 250 L60 250 Q170 170 188 128Z" fill="url(#road)"/>
-  <path d="M201 132 L203 150 M205 162 L209 186 M213 200 L221 236" stroke="#f4cf2a" stroke-width="3"/>
-  <g transform="translate(262 66) rotate(28)"><rect x="-14" y="-3" width="28" height="6" rx="2" fill="#26282c"/><rect x="-22" y="-5" width="10" height="2" fill="#26282c"/><rect x="12" y="-5" width="10" height="2" fill="#26282c"/><circle r="2" cx="0" cy="4" fill="#e8601c"/></g>
-  <path d="M250 50 L262 66" stroke="#fff" stroke-dasharray="3 4" opacity=".7"/>
-  <rect x="150" y="10" width="100" height="26" rx="6" fill="#1d1f23"/><rect x="155" y="14" width="90" height="18" rx="4" fill="#6f7f8e"/><path d="M190 32 L198 20 L206 32Z" fill="#3a3836"/>
-  <path d="M0 196 Q200 172 400 196 V250 H0Z" fill="#23252a"/>
-  <path d="M0 196 Q200 172 400 196" stroke="#4a4e57" stroke-width="3" fill="none"/>
-  <path d="M110 250 A90 70 0 0 1 290 250" fill="none" stroke="#111215" stroke-width="16"/>
-  <circle cx="200" cy="238" r="14" fill="#111215"/>
-  <circle cx="330" cy="214" r="18" fill="#15171a" stroke="#4a4e57" stroke-width="2"/><path d="M330 214 L342 204" stroke="#e8601c" stroke-width="3"/>
- </g>
-</defs></svg>
 
 <main>
 <section class="band game" id="fuel-burners"><div class="wrap">
@@ -164,7 +150,7 @@ footer h2{font-size:clamp(28px,3.4vw,40px)}
   <figure><img src="img/fb_lineup.jpg" alt="Vehicle lineup and capture flag" loading="lazy"><figcaption>Vehicle lineup and a capture flag in the test scene</figcaption></figure>
   <figure><img src="img/fb_supply.jpg" alt="Fuel barrel and ammo crate" loading="lazy"><figcaption>Fuel and ammo pickups (being connected to the supply systems)</figcaption></figure>
  </div>
- <div class="galnav"><button id="gp" aria-label="Previous screenshot">‹</button><button id="gn" aria-label="Next screenshot">›</button></div>
+ <div class="galnav"><button data-g="gal" data-d="-1" aria-label="Previous screenshot">‹</button><button data-g="gal" data-d="1" aria-label="Next screenshot">›</button></div>
  <div class="cols">
   <div>
    <h3>Vehicle physics, no WheelColliders</h3>
@@ -194,8 +180,8 @@ footer h2{font-size:clamp(28px,3.4vw,40px)}
   <div class="btns"><a class="btn solid" href="https://github.com/Mexnikt/FrontlineRally" style="background:var(--or);border-color:var(--or);color:#17181c">View the code on GitHub</a></div></div>
   <table class="spec"><tr><th>Genre</th><td>First-person driving and survival</td></tr><tr><th>Engine</th><td>Unity 6000.4, URP, Timeline, Input System</td></tr><tr><th>Status</th><td>In development: City and Rural maps, main menu cutscene</td></tr><tr><th>My code</th><td>About 2,600 lines of C#</td></tr></table>
  </div>
- <div class="wide"><svg viewBox="0 0 400 250" aria-label="Illustration: cockpit view with drone"><use href="#cockpit"/></svg></div>
- <p class="note">Illustration of the cockpit view. Gameplay footage coming soon.</p>
+ <div class="gal two" id="galfr"><figure><img src="img/fr_cockpit.jpg" alt="Cockpit view: working rear-view mirror, gear and speed readout, steering wheel that follows the physics" loading="lazy"><figcaption>Cockpit view: working rear-view mirror, gear and speed readout, steering wheel that follows the physics</figcaption></figure><figure><img src="img/fr_menu.jpg" alt="Main menu intro: a Timeline cutscene with a CRT and chromatic aberration look" loading="lazy"><figcaption>Main menu intro: a Timeline cutscene with a CRT and chromatic aberration look</figcaption></figure></div>
+ <div class="galnav"><button data-g="galfr" data-d="-1" aria-label="Previous screenshot">‹</button><button data-g="galfr" data-d="1" aria-label="Next screenshot">›</button></div>
  <div class="cols">
   <div>
    <h3>Drivetrain simulation</h3>
@@ -226,8 +212,9 @@ footer h2{font-size:clamp(28px,3.4vw,40px)}
   <div class="btns"><a class="btn solid" href="https://github.com/Mexnikt/CSG" style="background:var(--or);border-color:var(--or);color:#17181c">View the code on GitHub</a></div></div>
   <table class="spec"><tr><th>Genre</th><td>Turn-based multiplayer card strategy</td></tr><tr><th>Engine</th><td>Unity 6000.4, URP, Netcode for GameObjects 2, Lobby and Relay</td></tr><tr><th>Status</th><td>Core loop playable online; win condition and deck building next</td></tr><tr><th>My code</th><td>About 3,800 lines of C#</td></tr></table>
  </div>
- <div class="wide"><svg id="board" viewBox="0 0 900 360" aria-label="Diagram of the CSG board as player 1 sees it"></svg></div>
- <p class="note">Diagram of how fog of war works: what player 1 sees. Black tiles are unknown, and enemy units standing there are not sent to this client. The yellow arc is a move order.</p>
+ <div class="gal two" id="galcsg"><figure><img src="img/csg_battle.jpg" alt="Turn 5, planning: fog of war hides the dark tiles, my order target is marked in yellow" loading="lazy"><figcaption>Turn 5, planning: fog of war hides the dark tiles, my order target is marked in yellow</figcaption></figure><figure><img src="img/csg_start.jpg" alt="Turn 1: starting hand fanned out, only the deployment rows are visible" loading="lazy"><figcaption>Turn 1: starting hand fanned out, only the deployment rows are visible</figcaption></figure></div>
+ <div class="galnav"><button data-g="galcsg" data-d="-1" aria-label="Previous screenshot">‹</button><button data-g="galcsg" data-d="1" aria-label="Next screenshot">›</button></div>
+ 
  <div class="cols">
   <div>
    <h3>Online multiplayer</h3>
@@ -286,11 +273,10 @@ footer h2{font-size:clamp(28px,3.4vw,40px)}
 
 <script>
 {
- const g=document.getElementById('gal');
- const step=d=>g.scrollBy({left:d*g.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
- document.getElementById('gp').addEventListener('click',()=>step(-1));
- document.getElementById('gn').addEventListener('click',()=>step(1));
- g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const step=(g,d)=>g.scrollBy({left:d*g.clientWidth*.8,behavior:rm?'auto':'smooth'});
+ for(const b of document.querySelectorAll('.galnav button'))b.addEventListener('click',()=>step(document.getElementById(b.dataset.g),+b.dataset.d));
+ for(const g of document.querySelectorAll('.gal')){g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(g,1);if(e.key==='ArrowLeft')step(g,-1)})}
 
  const N=15;
  const mine=[[3,1,3],[7,0,2],[11,2,3],[6,4,2]];
@@ -319,7 +305,6 @@ footer h2{font-size:clamp(28px,3.4vw,40px)}
   }
   svg.innerHTML=s;
  }
- board(document.getElementById('mini'),400,250,22,false);
  board(document.getElementById('board'),700,360,22.5,true);
 }
 </script>
